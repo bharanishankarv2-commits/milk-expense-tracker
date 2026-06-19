@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk Expense Tracker | பால் செலவு கண்காணிப்பாளர்</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                </div>
+                <h1 data-key="app-title">Milk Expense Tracker</h1>
+            </div>
+            <div class="header-controls">
+                <button id="lang-btn" class="control-btn" aria-label="Toggle Language">
+                    <span class="btn-icon">🌐</span>
+                    <span id="lang-label">தமிழ்</span>
+                </button>
+                <button id="theme-btn" class="control-btn" aria-label="Toggle Theme">
+                    <span id="theme-icon" class="btn-icon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Quick Log & Today's Status -->
+        <section class="top-row-grid">
+            <!-- Today's Purchase Card -->
+            <div class="card glass-card highlight-card">
+                <div class="card-header">
+                    <h2 data-key="today-status-title">Today's Purchase</h2>
+                    <span class="badge" id="today-date-badge">YYYY-MM-DD</span>
+                </div>
+                <div class="today-stats">
+                    <div class="stat-group">
+                        <span class="stat-label" data-key="quantity">Quantity</span>
+                        <span class="stat-value" id="today-qty">0.0 <span class="unit" data-key="liters-abbr">L</span></span>
+                    </div>
+                    <div class="stat-group">
+                        <span class="stat-label" data-key="amount">Amount</span>
+                        <span class="stat-value" id="today-amt">₹0.00</span>
+                    </div>
+                </div>
+                <div class="card-footer-action">
+                    <button id="quick-log-btn" class="action-btn btn-secondary btn-sm" data-key="quick-log-btn-text">Log Purchase</button>
+                </div>
+            </div>
+
+            <!-- Log Entry Form Card -->
+            <div class="card glass-card" id="log-form-container">
+                <div class="card-header">
+                    <h2 id="form-title" data-key="log-purchase">Log Milk Purchase</h2>
+                </div>
+                <form id="purchase-form" class="form-grid">
+                    <input type="hidden" id="entry-id">
+                    <div class="form-group">
+                        <label for="entry-date" data-key="date">Date</label>
+                        <input type="date" id="entry-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-qty" data-key="qty-liters">Quantity (Liters)</label>
+                        <input type="number" id="entry-qty" step="0.01" min="0.01" placeholder="e.g. 1.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-price" data-key="price-per-liter">Price per Liter (₹)</label>
+                        <input type="number" id="entry-price" step="0.1" min="1" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-form-btn" class="action-btn btn-outline btn-hidden" data-key="cancel">Cancel</button>
+                        <button type="submit" id="save-btn" class="action-btn btn-primary" data-key="save">Save Purchase</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Stat Cards -->
+        <section class="dashboard-stats">
+            <h2 class="section-title" data-key="dashboard-overview">Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="card stat-card glass-card">
+                    <div class="stat-icon-wrapper qty-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M12 2c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.79-2.79C10.09 18.67 11.02 19 12 19c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-desc" data-key="total-liters-month">Total Liters (Month)</span>
+                        <h3 class="stat-number" id="dash-month-liters">0.00 L</h3>
+                    </div>
+                </div>
+
+                <div class="card stat-card glass-card">
+                    <div class="stat-icon-wrapper expense-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-desc" data-key="total-spent-month">Total Spent (Month)</span>
+                        <h3 class="stat-number" id="dash-month-spent">₹0.00</h3>
+                    </div>
+                </div>
+
+                <div class="card stat-card glass-card">
+                    <div class="stat-icon-wrapper avg-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-desc" data-key="avg-daily-expense">Avg Daily Expense</span>
+                        <h3 class="stat-number" id="dash-avg-daily">₹0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense Breakdowns (Weekly, Monthly, Yearly) -->
+            <div class="breakdown-grid">
+                <div class="breakdown-item glass-card">
+                    <span class="breakdown-label" data-key="weekly-expense">Weekly Expense</span>
+                    <span class="breakdown-val" id="weekly-total">₹0.00</span>
+                </div>
+                <div class="breakdown-item glass-card">
+                    <span class="breakdown-label" data-key="monthly-expense">Monthly Expense</span>
+                    <span class="breakdown-val" id="monthly-total">₹0.00</span>
+                </div>
+                <div class="breakdown-item glass-card">
+                    <span class="breakdown-label" data-key="yearly-expense">Yearly Expense</span>
+                    <span class="breakdown-val" id="yearly-total">₹0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar & History Grid -->
+        <div class="bottom-grid">
+            <!-- Calendar Section -->
+            <section class="calendar-section card glass-card">
+                <div class="calendar-header-wrapper">
+                    <h2 data-key="calendar-view">Calendar View</h2>
+                    <div class="calendar-nav">
+                        <button id="prev-month-btn" class="nav-arrow-btn" aria-label="Previous Month">‹</button>
+                        <span id="calendar-month-year-label" class="calendar-title">June 2026</span>
+                        <button id="next-month-btn" class="nav-arrow-btn" aria-label="Next Month">›</button>
+                    </div>
+                </div>
+                <div class="calendar-weekdays" id="calendar-weekdays-grid">
+                    <!-- Weekdays populated dynamically in JS -->
+                </div>
+                <div class="calendar-days" id="calendar-days-grid">
+                    <!-- Days populated dynamically in JS -->
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section card glass-card">
+                <div class="history-header">
+                    <h2 data-key="purchase-history">Purchase History</h2>
+                    <button id="report-modal-btn" class="action-btn btn-secondary btn-sm">
+                        <span class="btn-icon">📊</span>
+                        <span data-key="monthly-report-btn">Monthly Report</span>
+                    </button>
+                </div>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th data-key="th-date">Date</th>
+                                <th data-key="th-qty">Quantity</th>
+                                <th data-key="th-price">Price/L</th>
+                                <th data-key="th-total">Total</th>
+                                <th data-key="th-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-rows">
+                            <!-- Rows populated in JS -->
+                        </tbody>
+                    </table>
+                    <div id="no-history-msg" class="no-data-msg hidden" data-key="no-history-entries">
+                        No history entries found.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Report Modal -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-card printable-area">
+            <div class="modal-header">
+                <h2 data-key="generate-report-title">Monthly Expense Report</h2>
+                <button class="close-modal-btn" id="close-report-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-filters no-print">
+                    <label for="report-month-select" data-key="select-month-lbl">Select Month:</label>
+                    <input type="month" id="report-month-select" class="form-input">
+                </div>
+                <div class="report-document" id="report-doc-content">
+                    <!-- Generated report details will go here -->
+                </div>
+            </div>
+            <div class="modal-footer no-print">
+                <button class="action-btn btn-outline" id="export-csv-btn" data-key="export-csv">Export to CSV</button>
+                <button class="action-btn btn-primary" id="print-report-btn" data-key="print-report">Print Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Milk Tracker | பால் கண்காணிப்பாளர்</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
